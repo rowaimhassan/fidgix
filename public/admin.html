@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Fidgix Admin</title>
+<link rel="icon" type="image/png" href="/img/mascot.png">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--lav:#E9D5FF;--thistle:#D4B8FB;--plum:#5B21B6;--violet:#8B5CF6;--orange:#FF8A24;--cyan:#22C7D6;--bg:#FFF9F0;--text:#2b1458;--muted:#6b5b8a}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:'Nunito',system-ui,sans-serif;min-height:100vh}
+h1,h2,h3{font-family:'Fredoka',sans-serif;margin:0;color:var(--plum)}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--plum);color:#fff;border:0;border-radius:99px;padding:11px 22px;font-weight:800;box-shadow:0 4px 0 #3b0f7a;transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}.btn:active{transform:translateY(3px);box-shadow:0 1px 0 #3b0f7a}
+.btn.ghost{background:#fff;color:var(--plum);box-shadow:0 4px 0 var(--thistle)}
+.btn.danger{background:#c0265c;box-shadow:0 4px 0 #8a1a42}
+.btn.accent{background:var(--orange);color:var(--text);box-shadow:0 4px 0 #c9620a}
+.btn.accent:active{box-shadow:0 1px 0 #c9620a}
+.btn.sm{padding:7px 14px;font-size:.9rem}
+input,textarea{width:100%;padding:11px 14px;border-radius:14px;border:2px solid var(--thistle);background:#fff;font:inherit;color:var(--text)}
+input:focus,textarea:focus{border-color:var(--plum);outline:0}
+label{font-weight:800;font-size:.9rem;display:block;margin:12px 0 4px}
+.login{min-height:100vh;display:grid;place-items:center;padding:20px}
+.box{background:#fff;border-radius:28px;padding:34px;width:min(380px,100%);box-shadow:0 14px 40px rgba(91,33,182,.2);animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+@keyframes pop{from{transform:scale(.85);opacity:0}}
+.err{color:#c0265c;font-weight:700;min-height:1.4em;margin-top:8px}
+header{display:flex;justify-content:space-between;align-items:center;padding:16px 5vw;background:var(--plum);color:#fff}
+header h1{color:#fff;font-size:1.6rem}
+header .btn{background:#fff;color:var(--plum);box-shadow:none}
+main{max-width:1100px;margin:28px auto;padding:0 5vw 60px;display:grid;gap:28px}
+.panel{background:#fff;border:2px solid var(--lav);border-radius:24px;padding:24px;box-shadow:0 8px 24px rgba(91,33,182,.12)}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.list{display:grid;gap:12px}
+.item{display:flex;gap:14px;align-items:center;background:var(--bg);border:2px solid var(--lav);border-radius:18px;padding:10px 14px;animation:pop .35s cubic-bezier(.3,1.5,.5,1)}
+.thumb{width:60px;height:60px;border-radius:14px;background:var(--lav);display:grid;place-items:center;font-size:2rem;overflow:hidden;flex:none}
+.thumb img{width:100%;height:100%;object-fit:cover}
+.info{flex:1;min-width:0}.info b{display:block}.info small{color:var(--muted)}
+.acts{display:flex;gap:8px}
+.modal{position:fixed;inset:0;background:rgba(43,20,88,.55);display:none;place-items:center;padding:16px;z-index:10;overflow:auto}
+.modal.on{display:grid}
+.modal .box{width:min(520px,100%);max-height:94vh;overflow:auto}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pv{width:90px;height:90px;border-radius:16px;background:var(--lav);display:grid;place-items:center;font-size:2.5rem;overflow:hidden}
+.pv img{width:100%;height:100%;object-fit:cover}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,120px);background:var(--plum);color:#fff;padding:12px 22px;border-radius:99px;font-weight:800;transition:transform .4s cubic-bezier(.3,1.6,.5,1);z-index:20}
+.toast.on{transform:translate(-50%,0)}
+.pwrap{position:relative}.pwrap input{padding-right:78px}
+.eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;color:var(--plum);font-weight:800;font-size:.9rem;padding:8px 10px;border-radius:10px}
+.eye:hover{background:var(--lav)}
+.gal{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.gi{position:relative;width:88px;height:88px;border-radius:16px;background:var(--lav);display:grid;place-items:center;overflow:hidden;font-size:2.4rem}
+.gi img{width:100%;height:100%;object-fit:cover}
+.gi .cov{position:absolute;left:5px;bottom:5px;background:var(--plum);color:#fff;font-size:.7rem;font-weight:800;padding:2px 8px;border-radius:99px}
+.gi .rm,.gi .mk{position:absolute;top:5px;border:0;border-radius:50%;width:26px;height:26px;font-weight:800;line-height:1;font-size:1rem;display:grid;place-items:center}
+.gi .rm{right:5px;background:#c0265c;color:#fff}.gi .mk{left:5px;background:#fff;color:var(--orange)}
+.hint{color:var(--muted);font-size:.85rem;margin:8px 0 0}
+.hide{display:none!important}
+@media (max-width:520px){.two{grid-template-columns:1fr}.item{flex-wrap:wrap}}
+</style>
+</head>
+<body>
+<div class="login" id="login">
+  <form class="box" id="lf">
+    <img src="/img/mascot.png" alt="" style="width:110px;display:block;margin:0 auto 8px"><h1 style="text-align:center">Fidgix Admin</h1>
+    <label for="pw">Password</label>
+    <div class="pwrap"><input id="pw" type="password" autocomplete="current-password" autofocus><button type="button" class="eye" data-eye="pw" aria-label="Show password" aria-pressed="false">Show</button></div>
+    <div class="err" id="lerr"></div>
+    <button class="btn" style="width:100%;margin-top:8px">Log in</button>
+  </form>
+</div>
+
+<div id="app" class="hide">
+  <header><h1>Fidgix Admin</h1><div><a href="/" target="_blank" style="color:#fff;margin-right:16px;font-weight:700">View store ↗</a><button class="btn sm" id="out">Log out</button></div></header>
+  <main>
+    <div class="panel">
+      <div class="bar"><h2>Products (<span id="n">0</span>)</h2><button class="btn accent" id="add">+ Add product</button></div>
+      <div class="list" id="list"></div>
+    </div>
+    <div class="panel">
+      <h2>Store settings</h2>
+      <label for="wa">WhatsApp number (03001234567 or 923001234567 both work)</label>
+      <input id="wa" placeholder="923001234567" inputmode="numeric">
+      <button class="btn" id="saveWa" style="margin-top:14px">Save number</button>
+      <p style="margin-top:18px"><a href="/api/backup" style="color:var(--plum);font-weight:800">⬇ Download backup (all products + photos)</a></p>
+    </div>
+    <div class="panel">
+      <h2>Change admin password</h2>
+      <form id="pwf" style="max-width:420px">
+        <label for="cp-cur">Current password</label>
+        <div class="pwrap"><input id="cp-cur" type="password" autocomplete="current-password" required><button type="button" class="eye" data-eye="cp-cur" aria-label="Show password" aria-pressed="false">Show</button></div>
+        <label for="cp-new">New password (at least 8 characters)</label>
+        <div class="pwrap"><input id="cp-new" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" data-eye="cp-new" aria-label="Show password" aria-pressed="false">Show</button></div>
+        <label for="cp-new2">Repeat new password</label>
+        <div class="pwrap"><input id="cp-new2" type="password" autocomplete="new-password" minlength="8" required><button type="button" class="eye" data-eye="cp-new2" aria-label="Show password" aria-pressed="false">Show</button></div>
+        <div class="err" id="cperr"></div>
+        <button class="btn" style="margin-top:8px">Update password</button>
+        <p style="color:var(--muted);font-size:.9rem;margin:10px 0 0">Other devices that are logged in will be signed out.</p>
+      </form>
+    </div>
+  </main>
+</div>
+
+<div class="modal" id="modal">
+  <form class="box" id="pf">
+    <h2 id="mt">Add product</h2>
+    <label for="f-name">Name</label><input id="f-name" required maxlength="80">
+    <label for="f-desc">Short description</label><textarea id="f-desc" rows="2" maxlength="200"></textarea>
+    <div class="two">
+      <div><label for="f-price">Price (Rs)</label><input id="f-price" type="number" min="0" required></div>
+      <div><label for="f-tag">Tag (optional)</label><input id="f-tag" maxlength="20" placeholder="New, Sale…"></div>
+    </div>
+    <div class="two">
+      <div><label for="f-emoji">Emoji (if no photo)</label><input id="f-emoji" maxlength="8" value="🧸"></div>
+      <div><label for="f-file">Photos (optional, up to 6)</label><input id="f-file" type="file" accept="image/*" multiple></div>
+    </div>
+    <div class="gal" id="gal"></div>
+    <p class="hint">The first photo is the cover shown in the shop. Tap ★ on a photo to make it the cover.</p>
+    <div class="err" id="ferr"></div>
+    <div style="display:flex;gap:10px;margin-top:10px"><button class="btn">Save</button><button type="button" class="btn ghost" id="cancel">Cancel</button></div>
+  </form>
+</div>
+<div class="toast" id="toast"></div>
+
+<script>
+var $=function(s){return document.querySelector(s)};
+var products=[], editing=null, images=[];
+function toast(t){var e=$("#toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(function(){e.classList.remove("on")},1800)}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function api(url,method,body){
+  return fetch(url,{method:method||"GET",headers:{"Content-Type":"application/json"},body:body?JSON.stringify(body):undefined}).then(function(r){
+    return r.json().catch(function(){return {}}).then(function(j){
+      if(r.status===401&&url!=="/api/login"){showLogin()}
+      if(!r.ok)throw new Error(j.error||"Something went wrong");return j});
+  });
+}
+function showLogin(){$("#login").classList.remove("hide");$("#app").classList.add("hide")}
+function showApp(){$("#login").classList.add("hide");$("#app").classList.remove("hide");load()}
+function load(){fetch("/api/products").then(function(r){return r.json()}).then(function(d){products=d.products;$("#wa").value=d.settings.whatsapp;draw()})}
+function thumb(p){return p.image?'<img src="'+p.image+'" alt="">':esc(p.emoji||"🧸")}
+function draw(){
+  $("#n").textContent=products.length;
+  $("#list").innerHTML=products.map(function(p){
+    return '<div class="item"><div class="thumb">'+thumb(p)+'</div><div class="info"><b>'+esc(p.name)+(p.tag?' · <small>'+esc(p.tag)+'</small>':'')+'</b><small>Rs '+p.price+' — '+esc(p.desc)+'</small></div><div class="acts"><button class="btn ghost sm" data-e="'+p.id+'">Edit</button><button class="btn danger sm" data-d="'+p.id+'">Delete</button></div></div>';
+  }).join("")||'<p>No products yet. Click “Add product”.</p>';
+}
+$("#lf").onsubmit=function(e){e.preventDefault();$("#lerr").textContent="";
+  api("/api/login","POST",{password:$("#pw").value}).then(function(){$("#pw").value="";showApp()}).catch(function(x){$("#lerr").textContent=x.message})};
+$("#out").onclick=function(){api("/api/logout","POST").then(showLogin)};
+function pvDraw(){
+  var g=$("#gal");
+  if(!images.length){g.innerHTML='<div class="gi">'+esc($("#f-emoji").value||"🧸")+'</div>';return}
+  g.innerHTML=images.map(function(src,i){
+    return '<div class="gi"><img src="'+src+'" alt="">'+(i===0?'<span class="cov">Cover</span>':'<button type="button" class="mk" data-cover="'+i+'" title="Make cover" aria-label="Make cover">★</button>')+'<button type="button" class="rm" data-rm="'+i+'" title="Remove photo" aria-label="Remove photo">×</button></div>';
+  }).join("");
+}
+function fillForm(p){
+  editing=p?p.id:null;
+  images=p?(p.images&&p.images.length?p.images.slice():(p.image?[p.image]:[])):[];
+  $("#mt").textContent=p?"Edit product":"Add product";
+  $("#f-name").value=p?p.name:"";$("#f-desc").value=p?p.desc:"";$("#f-price").value=p?p.price:"";
+  $("#f-tag").value=p?p.tag:"";$("#f-emoji").value=p?p.emoji:"🧸";$("#f-file").value="";$("#ferr").textContent="";
+  pvDraw();$("#modal").classList.add("on");$("#f-name").focus();
+}
+function openForm(p){
+  if(!p){fillForm(null);return}
+  // the list only carries the cover photo, so fetch the full product (all photos) before editing
+  api("/api/products/"+p.id).then(fillForm).catch(function(){fillForm(p)});
+}
+$("#add").onclick=function(){openForm()};
+$("#cancel").onclick=function(){$("#modal").classList.remove("on")};
+$("#f-emoji").oninput=pvDraw;
+$("#gal").onclick=function(e){
+  var t=e.target;
+  if(t.dataset.rm!==undefined){images.splice(+t.dataset.rm,1);pvDraw()}
+  else if(t.dataset.cover!==undefined){images.unshift(images.splice(+t.dataset.cover,1)[0]);pvDraw()}
+};
+function shrink(f){ // shrink to 800px JPEG so the site stays fast
+  return new Promise(function(res,rej){
+    var img=new Image(),u=URL.createObjectURL(f);
+    img.onload=function(){
+      var s=Math.min(1,800/Math.max(img.width,img.height)),c=document.createElement("canvas");
+      c.width=Math.round(img.width*s);c.height=Math.round(img.height*s);
+      var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);x.drawImage(img,0,0,c.width,c.height);
+      URL.revokeObjectURL(u);res(c.toDataURL("image/jpeg",.82));
+    };
+    img.onerror=function(){URL.revokeObjectURL(u);rej()};
+    img.src=u;
+  });
+}
+$("#f-file").onchange=function(){
+  var files=Array.prototype.slice.call(this.files||[]);this.value="";
+  var room=6-images.length;
+  if(room<=0){$("#ferr").textContent="Maximum 6 photos per product";return}
+  $("#ferr").textContent=files.length>room?"Only "+room+" more photo(s) fit (max 6). The rest were skipped.":"";
+  files.slice(0,room).reduce(function(chain,f){
+    return chain.then(function(){return shrink(f).then(function(d){images.push(d);pvDraw()}).catch(function(){$("#ferr").textContent="Could not read one of the images"})});
+  },Promise.resolve());
+};
+$("#pf").onsubmit=function(e){
+  e.preventDefault();
+  var body={name:$("#f-name").value,desc:$("#f-desc").value,price:$("#f-price").value,tag:$("#f-tag").value,emoji:$("#f-emoji").value,images:images};
+  api(editing?"/api/products/"+editing:"/api/products",editing?"PUT":"POST",body).then(function(){
+    $("#modal").classList.remove("on");toast(editing?"Product updated":"Product added");load();
+  }).catch(function(x){$("#ferr").textContent=x.message});
+};
+$("#list").onclick=function(e){
+  var t=e.target;
+  if(t.dataset.e)openForm(products.filter(function(p){return p.id===t.dataset.e})[0]);
+  if(t.dataset.d&&confirm("Delete this product?"))api("/api/products/"+t.dataset.d,"DELETE").then(function(){toast("Deleted");load()});
+};
+$("#saveWa").onclick=function(){api("/api/settings","PUT",{whatsapp:$("#wa").value}).then(function(){toast("WhatsApp number saved")}).catch(function(x){toast(x.message)})};
+// show / hide password buttons
+document.addEventListener("click",function(e){
+  var b=e.target.closest&&e.target.closest("[data-eye]");if(!b)return;
+  var i=document.getElementById(b.dataset.eye),show=i.type==="password";
+  i.type=show?"text":"password";b.textContent=show?"Hide":"Show";
+  b.setAttribute("aria-label",show?"Hide password":"Show password");b.setAttribute("aria-pressed",show?"true":"false");i.focus();
+});
+// change password
+$("#pwf").onsubmit=function(e){
+  e.preventDefault();$("#cperr").textContent="";
+  var cur=$("#cp-cur").value,nw=$("#cp-new").value,nw2=$("#cp-new2").value;
+  if(nw.length<8){$("#cperr").textContent="New password must be at least 8 characters";return}
+  if(nw!==nw2){$("#cperr").textContent="The two new passwords do not match";return}
+  api("/api/password","POST",{current:cur,next:nw}).then(function(){
+    $("#pwf").reset();toast("Password changed ✓");
+    document.querySelectorAll("[data-eye]").forEach(function(b){var i=document.getElementById(b.dataset.eye);i.type="password";b.textContent="Show";b.setAttribute("aria-pressed","false")});
+  }).catch(function(x){$("#cperr").textContent=x.message});
+};
+api("/api/me").then(showApp).catch(function(){});
+</script>
+</body>
+</html>
